@@ -1,0 +1,171 @@
+# Gruvbox Terminal shell: a slim 44px title bar and a 28px status strip.
+# No [[library]] nodes, so the default library shelves keep Aurora's layout.
+
+[[shell]]
+type = "panel"
+side = "top"
+size = 44
+drag_window = true
+style = { bg = "$chrome", border_bottom = { width = 1, color = "$border" } }
+
+[[shell.children]]
+type = "row"
+align = "center"
+style = { height = 36, padding = [4, 10], gap = 8 }
+
+[[shell.children.children]]
+type = "logo"
+size = 22
+
+[[shell.children.children]]
+type = "back_forward"
+size = 26
+style = { color = "$text_dim", hover_color = "$text", font_size = 15 }
+
+[[shell.children.children]]
+type = "spacer"
+flex = true
+
+[[shell.children.children]]
+type = "nav_tabs"
+direction = "horizontal"
+show_icons = true
+uppercase = false
+profile_as_username = false
+indicator = "pill"
+tab_gap = 2
+style = { height = 30, radius = 6, font_size = 12, font_weight = "medium", color = "$text_dim", hover_color = "$text", active_color = "$text", active_bg = "$accent@0.16", hover_bg = "$text@0.06" }
+
+[[shell.children.children]]
+type = "spacer"
+flex = true
+
+[[shell.children.children]]
+type = "account"
+show_avatar = true
+show_name = false
+show_wallet = false
+show_caret = false
+avatar_size = 26
+avatar_radius = 5
+action = "navigate:profile"
+style = { height = 30, radius = 6, padding = [2, 4], bg = "$text@0.04", hover_bg = "$text@0.10" }
+
+[[shell.children.children]]
+type = "notifications"
+size = 26
+highlight_unread_bg = "$accent"
+style = { width = 26, height = 26, radius = 6, bg = "transparent", color = "$text_dim" }
+
+[[shell.children.children]]
+type = "button"
+label = ""
+icon = "chats"
+action = "open_friends"
+style = { width = 26, height = 26, radius = 6, bg = "transparent", hover_bg = "$surface_hover", color = "$text_dim", hover_color = "$text", font_size = 14 }
+
+[[shell.children.children]]
+type = "button"
+label = ""
+icon = "download"
+action = "navigate:downloads"
+style = { width = 26, height = 26, radius = 6, bg = "transparent", hover_bg = "$surface_hover", color = "$text_dim", hover_color = "$text", font_size = 14 }
+
+[[shell.children.children]]
+type = "menu"
+label = ""
+icon = "menu"
+style = { width = 26, height = 26, radius = 6, bg = "transparent", hover_bg = "$surface_hover", color = "$text", font_size = 15 }
+items = [
+    { label = "Вид", icon = "eye", items = [
+        { label = "Библиотека", icon = "books", action = "navigate:library" },
+        { label = "Скрытые игры", icon = "eye_slash", action = "navigate:library:hidden" },
+        { label = "Саундтреки", icon = "music", action = "navigate:library:soundtracks" },
+        { label = "Загрузки", icon = "download", action = "navigate:downloads" },
+        "separator",
+        { label = "Компактный режим", icon = "list", action = "toggle_small_mode" },
+        { label = "Режим Big Picture", icon = "monitor", action = "big_picture" },
+        "separator",
+        { label = "Список друзей", icon = "users", action = "open_friends" },
+        { label = "Игроки", icon = "clock", action = "navigate:community:players" },
+        { label = "Игровые серверы", icon = "globe", action = "navigate:servers" },
+        { label = "Скриншоты", icon = "camera", action = "navigate:screenshots" },
+        { label = "Инвентарь", icon = "backpack", action = "navigate:inventory" },
+        { label = "Новости обновлений", icon = "note", action = "navigate:library:news" },
+        "separator",
+        { label = "Настройки", icon = "gear", action = "navigate:settings" },
+    ] },
+    "separator",
+    { label = "Добавить игру…", icon = "plus", action = "add_game" },
+    { label = "Активировать продукт…", icon = "key", action = "activate_product" },
+    { label = "Проверить обновления", icon = "refresh", action = "check_updates" },
+    "separator",
+    { label = "Свернуть", action = "window:minimize" },
+    { label = "Развернуть / Восстановить", action = "window:maximize" },
+    "separator",
+    { label = "Сменить аккаунт…", action = "logout" },
+    { label = "Выход", icon = "power", action = "exit" },
+]
+
+[[shell.children.children]]
+type = "button"
+label = ""
+icon = "close"
+action = "window:close"
+style = { width = 24, height = 24, radius = 5, bg = "$text@0.06", hover_bg = "$danger@0.85", color = "$text", font_size = 12 }
+
+[[shell]]
+type = "panel"
+side = "bottom"
+size = 28
+style = { bg = "$chrome", border_top = { width = 1, color = "$border" } }
+
+[[shell.children]]
+type = "row"
+align = "center"
+style = { height = 24, padding = [2, 10], gap = 8 }
+
+[[shell.children.children]]
+type = "button"
+label = ""
+icon = "plus"
+action = "add_game"
+style = { width = 22, height = 22, padding = 0, radius = 5, bg = "transparent", hover_bg = "$surface_hover", color = "$text_dim", hover_color = "$text", font_size = 13 }
+
+[[shell.children.children]]
+type = "text"
+value = "Библиотека: {installed_count} · Онлайн: {online_friends}"
+style = { color = "$text_dim", font_size = 11 }
+
+[[shell.children.children]]
+type = "spacer"
+flex = true
+
+[[shell.children.children]]
+type = "downloads_bar"
+width = 300
+style = { height = 22, color = "$text_dim" }
+
+[[shell.children.children]]
+type = "spacer"
+flex = true
+
+[[shell.children.children]]
+type = "button"
+label = "Друзья"
+icon = "chats"
+action = "open_friends"
+style = { height = 22, padding = [2, 6], font_size = 11, radius = 5, bg = "transparent", hover_bg = "$surface_hover", color = "$text_dim", hover_color = "$text" }
+
+[[shell]]
+type = "friends_drawer"
+width = 300
+style = { bg = "$chrome" }
+
+[[shell]]
+type = "panel"
+side = "center"
+style = { bg = "$bg" }
+
+[[shell.children]]
+type = "page_content"

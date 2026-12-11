@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate theme package
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import tomllib
+
+          root = pathlib.Path(".")
+          manifest = tomllib.loads((root / "theme.toml").read_text(encoding="utf-8"))
+          layout = tomllib.loads((root / "layout.toml").read_text(encoding="utf-8"))
+
+          assert manifest["meta"]["id"] == "gruvbox"
+          assert manifest["meta"]["name"]
+          assert all((root / rel).is_file() for rel in manifest["fonts"].values())
+          assert (root / manifest["logo"]["image"]).is_file()
+          assert (root / "theme.rhai").is_file()
+          assert any(n.get("type") == "panel" and n.get("side") == "center" for n in layout["shell"])
+          print("theme.toml, layout.toml, theme.rhai and assets validated")
+          PY
+
+      - name: Build install zip
+        run: |
+          zip -r gruvbox-theme.zip theme.toml layout.toml theme.rhai README.md LICENSE assets
+          unzip -Z1 gruvbox-theme.zip | grep -qx 'theme.toml'
+          unzip -l gruvbox-theme.zip
+
+      - name: Upload workflow artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gruvbox-theme
+          path: gruvbox-theme.zip
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Gruvbox Terminal ${{ github.ref_name }}
+          files: gruvbox-theme.zip
+          generate_release_notes: true

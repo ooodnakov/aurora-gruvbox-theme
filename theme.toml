@@ -1,0 +1,182 @@
+[meta]
+id = "gruvbox"
+name = "Gruvbox Dark (Hard)"
+version = "2.0.0"
+author = "coolk"
+description = "Gruvbox Dark Hard with MesloLGSDZ Nerd Font Mono, a slim terminal-style shell, and selectable Gruvbox backgrounds and accents."
+
+[fonts]
+regular = "assets/fonts/MesloLGSDZNerdFontMono-Regular.ttf"
+bold = "assets/fonts/MesloLGSDZNerdFontMono-Bold.ttf"
+mono = "assets/fonts/MesloLGSDZNerdFontMono-Regular.ttf"
+
+[logo]
+image = "assets/logo.png"
+
+[theme]
+dark = true
+
+# Canvas and surfaces: hard background variant by default.
+bg = "#1D2021"            # bg0_h
+chrome = "#1D2021"        # bg0_h
+surface = "#282828"       # bg0
+surface_hover = "#3C3836" # bg1
+raised = "#32302F"        # bg0_s
+border = "#3C3836"        # bg1
+
+# Foreground hierarchy.
+text = "#EBDBB2"          # fg1
+text_dim = "#A89984"      # fg4
+text_faint = "#928374"    # gray
+
+# Orange is Gruvbox's signature accent.
+accent = "#FE8019"        # bright orange
+accent_2 = "#D65D0E"      # neutral orange
+on_accent = "#1D2021"     # bg0_h for text on accent fills
+
+play = "#98971A"          # green
+online = "#83A598"        # bright blue
+in_game = "#B8BB26"       # bright green
+away = "#FABD2F"          # bright yellow
+danger = "#FB4934"        # bright red
+discount = "#79740E"      # dark green
+
+radius = 6
+weight_preset = "balanced"
+# Meslo is wider than Inter; 0.96 keeps the UI compact without shrinking text.
+font_scale = 0.96
+
+# ---------------------------------------------------------------------------
+# Options
+# ---------------------------------------------------------------------------
+
+[options.accent]
+kind = "select"
+label = "Accent Color"
+description = "Gruvbox accent used for highlights, focus rings, selection, and controls."
+default = "orange"
+
+[[options.accent.choices]]
+value = "orange"
+label = "Orange (Default)"
+
+[[options.accent.choices]]
+value = "yellow"
+label = "Yellow"
+[options.accent.choices.overrides.theme]
+accent = "#FABD2F"
+accent_2 = "#D79921"
+on_accent = "#1D2021"
+
+[[options.accent.choices]]
+value = "green"
+label = "Green"
+[options.accent.choices.overrides.theme]
+accent = "#B8BB26"
+accent_2 = "#98971A"
+on_accent = "#1D2021"
+
+[[options.accent.choices]]
+value = "aqua"
+label = "Aqua"
+[options.accent.choices.overrides.theme]
+accent = "#8EC07C"
+accent_2 = "#689D6A"
+on_accent = "#1D2021"
+
+[[options.accent.choices]]
+value = "blue"
+label = "Blue"
+[options.accent.choices.overrides.theme]
+accent = "#83A598"
+accent_2 = "#458588"
+on_accent = "#1D2021"
+
+[[options.accent.choices]]
+value = "purple"
+label = "Purple"
+[options.accent.choices.overrides.theme]
+accent = "#D3869B"
+accent_2 = "#B16286"
+on_accent = "#1D2021"
+
+[[options.accent.choices]]
+value = "red"
+label = "Red"
+[options.accent.choices.overrides.theme]
+accent = "#FB4934"
+accent_2 = "#CC241D"
+on_accent = "#1D2021"
+
+[options.background]
+kind = "select"
+label = "Background"
+description = "Gruvbox's dark hard, medium, and soft shades, plus the light palette."
+default = "hard"
+
+[[options.background.choices]]
+value = "hard"
+label = "Dark Hard (#1D2021)"
+
+[[options.background.choices]]
+value = "medium"
+label = "Dark Medium (#282828)"
+[options.background.choices.overrides.theme]
+bg = "#282828"
+chrome = "#282828"
+surface = "#32302F"
+surface_hover = "#3C3836"
+raised = "#3C3836"
+border = "#504945"
+
+[[options.background.choices]]
+value = "soft"
+label = "Dark Soft (#32302F)"
+[options.background.choices.overrides.theme]
+bg = "#32302F"
+chrome = "#32302F"
+surface = "#3C3836"
+surface_hover = "#504945"
+raised = "#504945"
+border = "#665C54"
+
+[[options.background.choices]]
+value = "light"
+label = "Light Soft (#FBF1C7)"
+[options.background.choices.overrides.theme]
+dark = false
+bg = "#FBF1C7"
+chrome = "#F2E5BC"
+surface = "#F2E5BC"
+surface_hover = "#EBDBB2"
+raised = "#EBDBB2"
+border = "#D5C4A1"
+text = "#3C3836"
+text_dim = "#7C6F64"
+text_faint = "#928374"
+play = "#79740E"
+online = "#458588"
+in_game = "#79740E"
+away = "#B57614"
+danger = "#CC241D"
+discount = "#79740E"
+
+[options.corners]
+kind = "slider"
+label = "Corner Radius"
+description = "Roundness of cards, inputs, and buttons."
+default = 6
+min = 0
+max = 12
+step = 1
+target = "theme.radius"
+
+[options.text_size]
+kind = "slider"
+label = "Text Size"
+description = "Global UI font scale. Meslo is a wide monospace face, so the default is slightly below 100%."
+default = 0.96
+min = 0.85
+max = 1.15
+step = 0.01
+target = "theme.font_scale"
